@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FoodFlag beta: the gluten scanner that tells traces apart</title>
+<meta name="description" content="Know in one second if a product contains gluten, or may contain traces. Join the free FoodFlag beta on TestFlight (iPhone).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FoodFlag beta: know in one second if a product contains gluten">
+<meta property="og:description" content="Scan a barcode: contains gluten, may contain traces, no gluten declared, or not enough data. Free beta on TestFlight, iPhone.">
+<meta property="og:url" content="https://kevinabrioux.github.io/apps-legal/foodflag/beta/">
+<meta property="og:image" content="https://kevinabrioux.github.io/apps-legal/foodflag/beta/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .cta { display: inline-block; margin: 20px 0 8px; padding: 14px 26px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+  .cta[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 8px 0 4px; }
+  .shots img { width: 220px; height: auto; border-radius: 22px; border: 1px solid var(--rule); flex: none; }
+  .verdicts li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>FoodFlag beta</h1>
+  <p class="meta">Free · iPhone · English</p>
+</header>
+
+<p><strong>Know in one second if a product contains gluten.</strong> Scan the barcode and FoodFlag tells you which of four cases you are in:</p>
+<ul class="verdicts">
+  <li>🔴 <strong>Contains gluten</strong></li>
+  <li>🟠 <strong>May contain gluten</strong>: traces or cross-contamination declared on the label</li>
+  <li>🟢 <strong>No gluten declared</strong></li>
+  <li>⚪ <strong>Not enough data</strong>: FoodFlag never says "gluten free" when the product sheet is empty</li>
+</ul>
+<p>Open the scanner in one press from the Action button, the Lock Screen, Control Center or Siri, and keep your last verdicts in a Home Screen widget.</p>
+
+<a id="join" class="cta" href="#" aria-disabled="true">Join the beta on TestFlight</a>
+<p id="join-note" class="meta">The beta opens very soon: come back in a few days.</p>
+
+<div class="shots">
+  <img src="traces.png" alt="FoodFlag showing May contain gluten for a dark chocolate bar">
+  <img src="contains.png" alt="FoodFlag showing Contains gluten for a sandwich bread">
+  <img src="widget.png" alt="FoodFlag Recent verdicts widget on the iPhone Home Screen">
+</div>
+
+<h2>How the beta works</h2>
+<p>Install Apple's free TestFlight app, then tap the button above on your iPhone. No account with us, nothing to pay. Tell us what works and what doesn't with a screenshot from the app: every message is read.</p>
+<p>Product data comes from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, a free and collaborative database (ODbL). Always check the label. FoodFlag is not medical advice.</p>
+
+<footer>
+  <a href="../">Privacy policy</a> · <a href="../support/">Support</a>
+</footer>
+
+</main>
+<script>
+  // One public TestFlight link per recruiting channel (one external group each: Entourage, LinkedIn, Reddit TestFlight, Gluten-free communities; see beta/JOURNAL.md in the app repo).
+  // Share the page as …/foodflag/beta/?c=linkedin; an unknown or missing channel uses "default".
+  // Links are empty until the external beta is approved (FoodFlag #74).
+  var LINKS = {
+    "default": "",
+    "entourage": "",
+    "linkedin": "",
+    "reddit": "",
+    "glutenfree": ""
+  };
+  var channel = new URLSearchParams(location.search).get("c") || "default";
+  var url = LINKS[channel] || LINKS["default"];
+  if (url) {
+    var join = document.getElementById("join");
+    join.href = url;
+    join.removeAttribute("aria-disabled");
+    document.getElementById("join-note").hidden = true;
+  }
+</script>
+</body>
+</html>
