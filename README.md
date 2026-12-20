@@ -12,6 +12,7 @@ assets/style.css            style commun (clair/sombre), lié par toutes les pag
 index.html                  liste des apps
 <app>/index.html            politique de confidentialité  → …/apps-legal/<app>/
 <app>/support/index.html    assistance + FAQ              → …/apps-legal/<app>/support/
+<app>/app/index.html        présentation de l'app (facultatif) → …/apps-legal/<app>/app/
 ```
 
 - `<app>` en minuscules, sans espace (`macrodaily`). Une fois publié, **ce chemin ne change plus** : il est saisi dans App Store Connect (« Privacy Policy URL », « Support URL ») et écrit dans le code de l'app.
