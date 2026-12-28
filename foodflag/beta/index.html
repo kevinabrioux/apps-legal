@@ -58,15 +58,13 @@
 
 </main>
 <script>
-  // One public TestFlight link per recruiting channel (one external group each: Entourage, LinkedIn, Reddit TestFlight, Gluten-free communities; see beta/JOURNAL.md in the app repo).
+  // One public TestFlight link per recruiting channel (one external group each: Entourage, LinkedIn, Reddit; see beta/JOURNAL.md in the app repo).
   // Share the page as …/foodflag/beta/?c=linkedin; an unknown or missing channel uses "default".
-  // Links are empty until the external beta is approved (FoodFlag #74).
   var LINKS = {
-    "default": "",
-    "entourage": "",
-    "linkedin": "",
-    "reddit": "",
-    "glutenfree": ""
+    "default": "https://testflight.apple.com/join/syNU5Vg5",
+    "entourage": "https://testflight.apple.com/join/syNU5Vg5",
+    "linkedin": "https://testflight.apple.com/join/xb7mDKth",
+    "reddit": "https://testflight.apple.com/join/mGEj6k4J"
   };
   var channel = new URLSearchParams(location.search).get("c") || "default";
   var url = LINKS[channel] || LINKS["default"];
